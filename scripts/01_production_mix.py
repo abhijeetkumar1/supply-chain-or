@@ -4,10 +4,11 @@ Script version of notebooks/01_production_mix.ipynb. Same steps, printed to the 
     1. The story and data
     2. Why we can't make everything
     3. Solve by hand: spend stitching hours on the best $ per stitching hour
+       3b. Check the plan against every machine (% busy)
     4. Let a solver (PuLP + HiGHS) do it and check it agrees
     5. Slack and shadow prices, with the reason for each
     6. Prove the shadow prices: add 1 hour and re-solve
-    7. Sweep stitching hours and chart what an extra hour is worth (Plotly)
+    7. Predict the next bottleneck by hand, then sweep stitching hours and chart what an extra hour is worth (Plotly)
     8. Where the hand rule breaks (1,100 stitching hours)
 
 Run: .venv/bin/python scripts/01_production_mix.py
@@ -99,8 +100,10 @@ if __name__ == "__main__":
     need = {m: sum(hours_per_pair[m][p] * max_sales[p] for p in PRODUCTS) for m in MACHINES}
     check = pd.DataFrame({"hours needed": need, "hours available": hours_available})
     check["short by"] = (check["hours needed"] - check["hours available"]).clip(lower=0)
+    check["% of need covered"] = (100 * check["hours available"] / check["hours needed"]).round(1)
     print(check)
-    print("\nStitching is short by the most, so it is the bottleneck.")
+    print("\nStitching covers the lowest share of what demand needs (77%), so it runs out first: the bottleneck.\n"
+          "Compare by %, not by hours short, because the machines are different sizes.")
 
     section("3. Solve by hand: best $ per stitching hour first")
     per_hour = pd.Series({p: profit[p] / hours_per_pair["stitching"][p] for p in PRODUCTS})
@@ -110,6 +113,14 @@ if __name__ == "__main__":
     hand_profit = total_profit(hand_plan)
     print(f"\nHand plan: { {p: round(v, 2) for p, v in hand_plan.items()} }")
     print(f"Profit by hand: ${hand_profit:,.2f}")
+
+    section("3b. Check the plan against every machine")
+    used = {m: sum(hours_per_pair[m][p] * hand_plan[p] for p in PRODUCTS) for m in MACHINES}
+    usage = pd.DataFrame({"hours used": used, "hours available": hours_available})
+    usage["left over"] = usage["hours available"] - usage["hours used"]
+    usage["% busy"] = 100 * usage["hours used"] / usage["hours available"]
+    print(usage.round(1))
+    print("\nStitching is 100% busy (binding); cutting and assembly have spare hours (slack).")
 
     section("4. Let the solver do it")
     model, x = solve(hours_available)
@@ -141,6 +152,14 @@ if __name__ == "__main__":
     print(pd.DataFrame(rows).set_index("machine").round(2))
 
     section("7. What if we had a lot more stitching time?")
+    print("Predict by hand: each extra stitching hour makes 1.25 lifestyle pairs, which eat spare time elsewhere.")
+    extra_pairs = 1 / hours_per_pair["stitching"]["lifestyle"]
+    for m in ["cutting", "assembly"]:
+        eaten = extra_pairs * hours_per_pair[m]["lifestyle"]
+        spare = hours_available[m] - used[m]
+        print(f"  {m:<9} spare {spare:6.2f} h, uses {eaten:.3f} h per extra stitching hour "
+              f"-> full after {spare / eaten:5.1f} more h (at {hours_available['stitching'] + spare / eaten:,.0f} h)")
+    print("So assembly is next in line, near 967 h.\n")
     hours = list(range(600, 1301, 5))
     profits, values = [], []
     for h in hours:
