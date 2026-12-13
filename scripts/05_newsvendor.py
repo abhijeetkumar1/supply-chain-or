@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs"
 weekly = pd.read_csv(ROOT / "data" / "processed" / "m5_ca1_weekly.csv")
 
-# Margins, as a share of the selling price (Nike-like: high margin, some markdown value)
+# Margins, as a share of the selling price (a high-margin brand with some markdown value)
 COST_SHARE = 0.40     # we pay 40% of the price for each unit
 SALVAGE_SHARE = 0.20  # a leftover unit is cleared at 20% of the price
 HISTORY_WEEKS = 26    # the "forecast" looks at the last 26 weeks

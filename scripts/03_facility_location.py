@@ -1,4 +1,4 @@
-"""Day 2, exercise 3: Which DCs should Nike India open?
+"""Day 2, exercise 3: Which DCs should we open in India?
 
 Script version of notebooks/03_facility_location.ipynb. Same steps, printed to the terminal:
     1. The story and data: 5 candidate DC sites, 20 cities
@@ -33,10 +33,10 @@ pd.set_option("display.width", 250)
 OUT = Path(__file__).resolve().parent.parent / "outputs"
 
 # 1. The story ----------------------------------------------------------------
-# Nike India wants a DC network. There are 5 candidate sites. An open DC costs a
-# fixed amount every week (rent, staff) whether it ships 1 pair or 30,000, and it
-# can only handle so many pairs. Shipping a pair costs Rs 5 handling plus
-# Rs 0.05 per road-km. Which sites should open, and which DC serves each city?
+# A footwear brand wants a DC network in India. There are 5 candidate sites. An
+# open DC costs a fixed amount every week (rent, staff) whether it ships 1 pair
+# or 30,000, and it can only handle so many pairs. Shipping a pair costs Rs 5
+# handling plus Rs 0.05 per road-km. Which sites should open, and which DC serves each city?
 
 cities = {  # name: (latitude, longitude, pairs needed per week)
     "Delhi": (28.61, 77.21, 9000), "Mumbai": (19.08, 72.88, 9000), "Bengaluru": (12.97, 77.59, 7000),
