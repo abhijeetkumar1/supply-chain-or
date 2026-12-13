@@ -1,4 +1,4 @@
-"""Day 2, exercise 3b: the same DC problem in four different tools.
+"""Exercise 3b: the same DC problem in four different tools.
 
 Script version of notebooks/03b_facility_location_solvers.ipynb. Same steps, printed to the terminal:
     1. Modeling layer vs solver: what PuLP actually is

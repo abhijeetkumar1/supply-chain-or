@@ -1,4 +1,4 @@
-"""Day 2, exercise 4: When should the factory run the production line?
+"""Exercise 4: When should the factory run the production line?
 
 Script version of notebooks/04_lot_sizing.ipynb. Same steps, printed to the terminal:
     1. The story and data: a 12-week demand forecast, setup cost, holding cost

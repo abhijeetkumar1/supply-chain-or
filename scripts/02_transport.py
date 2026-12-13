@@ -1,4 +1,4 @@
-"""Day 1, exercise 2: Which factory should ship to which DC?
+"""Exercise 2: Which factory should ship to which DC?
 
 Script version of notebooks/02_transport.ipynb. Same steps, printed to the terminal:
     Part A - ship directly from factories to DCs (the "transportation problem")

@@ -1,4 +1,4 @@
-"""Day 1, exercise 1: How many shoes should the factory make?
+"""Exercise 1: How many shoes should the factory make?
 
 Script version of notebooks/01_production_mix.ipynb. Same steps, printed to the terminal:
     1. The story and data

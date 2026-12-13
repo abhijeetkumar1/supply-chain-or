@@ -1,4 +1,4 @@
-"""Day 2, exercise 3: Which DCs should we open in India?
+"""Exercise 3: Which DCs should we open in India?
 
 Script version of notebooks/03_facility_location.ipynb. Same steps, printed to the terminal:
     1. The story and data: 5 candidate DC sites, 20 cities
@@ -79,7 +79,7 @@ def section(title):
 
 
 def shipping_only(open_sites):
-    """Day 1's transportation problem: cheapest shipping from a fixed set of open DCs."""
+    """Exercise 2's transportation problem: cheapest shipping from a fixed set of open DCs."""
     if sum(capacity[s] for s in open_sites) < sum(demand.values()):
         return None  # not enough capacity to serve everyone
     model = pulp.LpProblem("shipping", pulp.LpMinimize)

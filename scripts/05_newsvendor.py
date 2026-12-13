@@ -1,4 +1,4 @@
-"""Day 3, exercise 5: How much should we order when demand is uncertain? (the newsvendor)
+"""Exercise 5: How much should we order when demand is uncertain? (the newsvendor)
 
 Script version of notebooks/05_newsvendor.ipynb. Same steps, printed to the terminal:
     1. The story: order before you know demand; leftovers cost money, so do lost sales

@@ -1,4 +1,4 @@
-"""Day 3, exercise 6: When should a store reorder, and how much? The (s, S) policy.
+"""Exercise 6: When should a store reorder, and how much? The (s, S) policy.
 
 Script version of notebooks/06_policy_sim.ipynb. Same steps, printed to the terminal:
     1. The story and data: one M5 item, a year of real daily demand
