@@ -11,7 +11,7 @@ Script version of notebooks/01_production_mix.ipynb. Same steps, printed to the 
     7. Predict the next bottleneck by hand, then sweep stitching hours and chart what an extra hour is worth (Plotly)
     8. Where the hand rule breaks (1,100 stitching hours)
 
-Run: .venv/bin/python scripts/01_production_mix.py
+Run: .venv/bin/python scripts/optimization/01_production_mix.py
 """
 
 from pathlib import Path
@@ -25,7 +25,7 @@ pd.set_option("display.max_colwidth", None)
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 250)
 
-OUT = Path(__file__).resolve().parent.parent / "outputs"
+OUT = Path(__file__).resolve().parents[2] / "outputs"
 
 # 1. The story ----------------------------------------------------------------
 # A factory makes three kinds of shoes. Each pair needs time on three machines,

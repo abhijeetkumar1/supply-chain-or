@@ -13,7 +13,7 @@ Script version of notebooks/02_transport.ipynb. Same steps, printed to the termi
         7. Add a West Coast hub that factories can ship through
         8. What is more hub capacity worth? (Plotly chart)
 
-Run: .venv/bin/python scripts/02_transport.py
+Run: .venv/bin/python scripts/optimization/02_transport.py
 """
 
 from pathlib import Path
@@ -27,7 +27,7 @@ pd.set_option("display.max_colwidth", None)
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 250)
 
-OUT = Path(__file__).resolve().parent.parent / "outputs"
+OUT = Path(__file__).resolve().parents[2] / "outputs"
 
 # 1. The story ----------------------------------------------------------------
 # Three factories in Asia make the same shoe. Five US distribution centers (DCs)

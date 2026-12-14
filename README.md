@@ -8,6 +8,10 @@ The inventory exercises use real daily sales from the [M5 forecasting competitio
 
 ## Exercises
 
+### Part 1: Optimization (LP and MIP)
+
+Every number is known. You write the decisions, constraints and costs as a model, and a solver finds the best plan.
+
 | # | Question | Method | Where it's used |
 |---|---|---|---|
 | 01 | How many of each shoe should the factory make? | Linear programming, slack, shadow prices | Production planning, blending, capacity planning |
@@ -15,13 +19,22 @@ The inventory exercises use real daily sales from the [M5 forecasting competitio
 | 03 | Which DCs should we open? | Facility location MIP, big-M, LP relaxation, branch and bound | Warehouse, store and dark-store network design |
 | 03b | Does the modeling tool matter? | The same MIP in PuLP, Pyomo, OR-Tools CP-SAT and SciPy `milp` | Choosing a modeling stack |
 | 04 | When should the factory run the line? | Lot-sizing MIP: setup vs. holding cost | Batch production, order quantities with fixed costs |
+
+### Part 2: Inventory under uncertainty
+
+Demand is not known in advance. There's no solver here: you pick a quantile or a safety buffer with a probability formula, then test it against real or simulated demand.
+
+| # | Question | Method | Where it's used |
+|---|---|---|---|
 | 05 | How much to order before demand is known? | Newsvendor, critical ratio, pinball loss, backtest on 50 M5 items | Seasonal and fashion buys, perishables, capacity booking |
 | 06 | When should a store reorder, and how much? | (s, S) policy, safety stock, EOQ, simulation | Store and DC replenishment, spare parts |
 
 Each exercise comes in two forms with the same steps:
 
-- `notebooks/NN_name.ipynb`: explanation, tables and interactive Plotly charts
-- `scripts/NN_name.py`: the same thing printed to the terminal, with charts written to `outputs/`
+- `notebooks/<part>/NN_name.ipynb`: explanation, tables and interactive Plotly charts
+- `scripts/<part>/NN_name.py`: the same thing printed to the terminal, with charts written to `outputs/`
+
+where `<part>` is `optimization` (01–04) or `inventory` (05–06).
 
 ## Setup
 
@@ -39,7 +52,8 @@ python -m venv .venv
 ## Running
 
 ```bash
-.venv/bin/python scripts/05_newsvendor.py
+.venv/bin/python scripts/optimization/01_production_mix.py
+.venv/bin/python scripts/inventory/05_newsvendor.py
 ```
 
 Or open any notebook in Jupyter or VS Code with the `supply-chain-or` kernel.

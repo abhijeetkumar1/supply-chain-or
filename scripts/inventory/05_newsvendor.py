@@ -9,7 +9,7 @@ Script version of notebooks/05_newsvendor.ipynb. Same steps, printed to the term
     6. Change the margins: when does the quantile beat the mean, and by how much? (Plotly)
 
 Needs data/processed/m5_ca1_weekly.csv: run .venv/bin/python data/prepare_m5.py first.
-Run: .venv/bin/python scripts/05_newsvendor.py
+Run: .venv/bin/python scripts/inventory/05_newsvendor.py
 """
 
 from pathlib import Path
@@ -21,7 +21,7 @@ import plotly.graph_objects as go
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 250)
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "outputs"
 weekly = pd.read_csv(ROOT / "data" / "processed" / "m5_ca1_weekly.csv")
 

@@ -8,7 +8,7 @@ Script version of notebooks/03b_facility_location_solvers.ipynb. Same steps, pri
     5. SciPy milp: no modeling layer, you build the matrix yourself (Plotly picture of it)
     6. Side by side: same answer, different code
 
-Run: .venv/bin/python scripts/03b_facility_location_solvers.py
+Run: .venv/bin/python scripts/optimization/03b_facility_location_solvers.py
 """
 
 import importlib.util
@@ -25,11 +25,11 @@ from scipy.optimize import Bounds, LinearConstraint, milp
 
 pd.set_option("display.width", 250)
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "outputs"
 
 # Reuse exercise 3's data, so every tool below solves exactly the same problem.
-_spec = importlib.util.spec_from_file_location("fl", ROOT / "scripts" / "03_facility_location.py")
+_spec = importlib.util.spec_from_file_location("fl", ROOT / "scripts" / "optimization" / "03_facility_location.py")
 fl = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(fl)
 SITES, CITIES = fl.SITES, fl.CITIES

@@ -8,7 +8,7 @@ Script version of notebooks/04_lot_sizing.ipynb. Same steps, printed to the term
     5. Big-M: why M should be as small as safely possible
     6. Change the setup cost and watch the plan change (Plotly chart)
 
-Run: .venv/bin/python scripts/04_lot_sizing.py
+Run: .venv/bin/python scripts/optimization/04_lot_sizing.py
 """
 
 import math
@@ -22,7 +22,7 @@ from plotly.subplots import make_subplots
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 250)
 
-OUT = Path(__file__).resolve().parent.parent / "outputs"
+OUT = Path(__file__).resolve().parents[2] / "outputs"
 
 # 1. The story ----------------------------------------------------------------
 # A factory makes one running shoe. We have a 12-week demand forecast. Every week

@@ -9,7 +9,7 @@ Script version of notebooks/06_policy_sim.ipynb. Same steps, printed to the term
     6. Lead-time uncertainty: what the safety stock formula's second term buys (Plotly)
 
 Needs data/processed/m5_ca1_daily.csv: run .venv/bin/python data/prepare_m5.py first.
-Run: .venv/bin/python scripts/06_policy_sim.py
+Run: .venv/bin/python scripts/inventory/06_policy_sim.py
 """
 
 import math
@@ -23,7 +23,7 @@ from scipy.stats import norm
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 250)
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "outputs"
 daily = pd.read_csv(ROOT / "data" / "processed" / "m5_ca1_daily.csv")
 

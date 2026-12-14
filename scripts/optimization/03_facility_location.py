@@ -11,7 +11,7 @@ Script version of notebooks/03_facility_location.ipynb. Same steps, printed to t
     8. The same model in OR-Tools (SCIP)
     9. Scaling: solve time and MIP gap as the problem grows (Plotly)
 
-Run: .venv/bin/python scripts/03_facility_location.py
+Run: .venv/bin/python scripts/optimization/03_facility_location.py
 """
 
 import itertools
@@ -30,7 +30,7 @@ pd.set_option("display.max_colwidth", None)
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 250)
 
-OUT = Path(__file__).resolve().parent.parent / "outputs"
+OUT = Path(__file__).resolve().parents[2] / "outputs"
 
 # 1. The story ----------------------------------------------------------------
 # A footwear brand wants a DC network in India. There are 5 candidate sites. An
